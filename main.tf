@@ -119,6 +119,9 @@ resource "google_bigquery_dataset" "holdings" {
     role          = "READER"
     user_by_email = google_service_account.reporting.email
   }
+  resource_tags = {
+    "classification" = "pii"
+  }
 }
 
 resource "google_bigquery_table" "client_transactions" {
